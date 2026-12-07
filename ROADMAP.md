@@ -171,6 +171,7 @@ Nothing here changes the game's look. Order chosen by the user: 3, 1, 5 first.
 | 7 | Field speed-up | Like battle speed (L2), for walking and menus; reuse the IOP sound sync | todo |
 | 8 | Faster loading | Instant disc reads as an option, if loads are disc-bound (measure with `--cd-log` first) | todo |
 | 9 | Auto-advance text | Dialogue continues after the voice clip ends, or after a delay from text length. Built 2026-12-05 (DEVLOG "Auto-advance text"): PC Settings > Gameplay > *Auto-advance text* Off / Normal / Fast (also the launcher); the scene message waits (FF 3F / FF 40) and the field box waits (FF 26 / FF 27, op 9E / 9F) go on by themselves; choices are left to the player. Checked on the palace audience and a Lordlake conversation; not yet on a whole chapter, nor on box waits with a voice clip in the field path | done (first version) |
+| 9a | Menu buttons | Field menu opens with Triangle and closes with Circle (setting, off by default). Built (DEVLOG "Menu buttons"). |
 | 10 | Dialogue log (backlog) | L / R3 opens the last 1,000 lines with speakers, game paused (DEVLOG "Dialogue log"). Open: narration lines without a name box, choices, battle texts, a PC Settings entry for the key | done (boat scene checked) |
 | 11 | Encounter rate (normal / half / off) | Opt-in; find the encounter counter (debug room for testing) | todo |
 | 12 | Larger text | HD font makes it possible; box widths and line breaks limit it | todo |

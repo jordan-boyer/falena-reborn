@@ -12387,3 +12387,14 @@ against the reference interpreter. Before `-ffp-contract=off` (Clang fused `a*b+
 Debugging aids: `PS2X_VU1_JIT_DEBUG` (1: arithmetic, 2: ABS/ITOF/FTOI, 4: non-branch lowers go
 through their handlers) and `PS2X_VU1_JIT_LIMIT=n` (only the first n blocks compile).
 Not checked: battles and cutscenes under VERIFY, other scenes than that walk.
+
+## Menu buttons (setting)
+
+The field menu opens with Square and closes with Triangle. PC Settings > Gameplay > Menu buttons
+("Triangle opens, Circle closes"; `SUIKODEN_MENU_BUTTONS=triangle`, live, off by default) remaps the
+pad report in `pad2GetSideOverride` (`menuButtonsRemap`, `runtime/suikoden5_overrides.cpp`): with the
+menu closed Triangle and Square trade places, with it open Triangle and Circle do. Battles are left
+alone. Menu open = the guest words at 0x7FA8A8 and 0x6E9030 are 1: a diff of saved states (Lordlake)
+shows both 0 in the field and 1 in the main menu and its Items and Equipment submenus. Limits: other
+screens with the menu closed (dialogue, shops) also see Triangle and Square swapped; only the field
+menu was checked.

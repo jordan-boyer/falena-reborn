@@ -4,6 +4,7 @@
 {"Gameplay", "Auto-save", "SUIKODEN_AUTOSAVE", {{"On", ""}, {"Off", "0"}}, Live::AutoSave, "SUIKODEN_RESUME", true},
 {"Gameplay", "Button prompts", "SUIKODEN_BUTTON_PROMPTS", {{"Auto", ""}, {"Xbox", "xbox"}, {"PlayStation", "playstation"}, {"Keyboard", "keyboard"}}, Live::Prompts, nullptr, true},
 {"Gameplay", "Auto-advance text", "SUIKODEN_AUTO_ADVANCE", {{"Off", ""}, {"Normal", "1"}, {"Fast", "fast"}}, Live::AutoAdvance, nullptr, true},
+{"Gameplay", "Menu buttons", "SUIKODEN_MENU_BUTTONS", {{"Original", ""}, {"Triangle opens, Circle closes", "triangle"}}, Live::MenuButtons, nullptr, true},
 {"Gameplay", "Pause in background", "SUIKODEN_PAUSE_IN_BACKGROUND", {{"On", ""}, {"Off", "0"}}, Live::PauseBackground, nullptr, true},
 {"Display", "Window mode", "SUIKODEN_FULLSCREEN", {{"Windowed", ""}, {"Borderless full screen", "1"}}, Live::WindowMode, nullptr, true},
 {"Display", "Window size", "SUIKODEN_WINDOW_SIZE", {{"Default", ""}, {"1280 x 720", "1280x720"}, {"1600 x 900", "1600x900"}, {"1920 x 1080", "1920x1080"}, {"2560 x 1440", "2560x1440"}}, Live::WindowSize, nullptr, true},

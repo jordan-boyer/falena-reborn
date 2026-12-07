@@ -210,7 +210,7 @@ added: Settings > Time & language > Speech > Add voices, English.
 
 **Settings:** open the game's Options screen and press **R1** for *PC Settings*: battle speed,
 button prompts, auto-advance text (Off, Normal or Fast: a dialogue box goes on by itself after its
-voice clip, or after time to read it), pause in background (on by default: the game and its sound
+voice clip, or after time to read it), menu buttons (Triangle opens the field menu and Circle closes it, instead of Square and Triangle), pause in background (on by default: the game and its sound
 stop while another window is active), window mode and size, aspect ratio, upscaling, frame-rate counter, variable refresh, a graphics preset
 (Original, Enhanced or Smooth, the setup window's presets: it sets aspect ratio, rendering resolution,
 HD textures and frame rate together, and shows Custom when you change one of them yourself),

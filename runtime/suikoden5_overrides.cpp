@@ -209,6 +209,28 @@ namespace
         setReturnS32(ctx, 0);
     }
 
+    // Menu buttons (DEVLOG "Menu buttons"; Menu buttons setting): the field menu opens with Triangle
+    // instead of Square and closes with Circle instead of Triangle. The game keeps its own buttons, so
+    // the pad report is remapped: while the menu is closed Triangle and Square trade places, while it
+    // is open Triangle and Circle do. The menu is open while the words at 0x7FA8A8 and 0x6E9030 are 1
+    // (found by diffing saved states: 0 in the field, 1 in the main menu and its submenus). Battles
+    // are left alone.
+    bool inBattleNow(); // below
+    std::atomic<bool> g_menuButtons{suikodenSwitchIs(suikoden_switch::MENU_BUTTONS, "triangle")};
+    uint16_t menuButtonsRemap(uint8_t *rdram, uint16_t buttons)
+    {
+        constexpr uint16_t kTriangle = 0x1000u, kCircle = 0x2000u, kSquare = 0x8000u;
+        if (!g_menuButtons.load(std::memory_order_relaxed) || inBattleNow())
+            return buttons;
+        const bool open = readGuest32(rdram, 0x7FA8A8u) == 1u && readGuest32(rdram, 0x6E9030u) == 1u;
+        const uint16_t other = open ? kCircle : kSquare;
+        const uint16_t swapped = kTriangle | other;
+        const uint16_t pressed = buttons & swapped;
+        if (pressed == 0u || pressed == swapped)
+            return buttons;
+        return static_cast<uint16_t>((buttons & ~swapped) | (pressed ^ swapped));
+    }
+
     // Returns the newest half after refreshing it with the current pad state.
     void pad2GetSideOverride(uint8_t *rdram, R5900Context *ctx, PS2Runtime *runtime)
     {
@@ -243,7 +265,7 @@ namespace
             suikodenLatencyNote('r', runtime->memory().gs().vsyncTick.load(std::memory_order_relaxed));
             {
                 // Cutscene skip (runtime/suikoden5_turbo.cpp): hold Start; real input only.
-                const uint16_t real = static_cast<uint16_t>(~(pad[2] | (pad[3] << 8)));
+                const uint16_t real = menuButtonsRemap(rdram, static_cast<uint16_t>(~(pad[2] | (pad[3] << 8))));
                 const uint16_t seen = suikodenAutoAdvanceFilter(rdram, suikodenTitleFilter(rdram, suikodenMenuFilter(suikodenSkipFilter(real))));
                 pad[2] = static_cast<uint8_t>(~seen & 0xFFu);
                 pad[3] = static_cast<uint8_t>(~(seen >> 8) & 0xFFu);
@@ -549,3 +571,8 @@ void suikoden5OverridesLoad(ps2x::StateReader &in)
 
 PS2_REGISTER_GAME_OVERRIDE("Suikoden V (SLUS-21291) loadfile, IOP heap and libpad2",
                            "SLUS_212.91", 0x00100008u, 0u, &applySuikoden5Overrides)
+
+void suikodenMenuButtonsSet(bool on) // runtime/suikoden5_menu.cpp (PC Settings, Menu buttons)
+{
+    g_menuButtons.store(on, std::memory_order_relaxed);
+}

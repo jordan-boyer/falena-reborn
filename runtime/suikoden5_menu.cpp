@@ -38,6 +38,7 @@ void suikodenColourBlindSet(int mode);
 void suikodenAutoSaveSet(bool on);            // runtime/suikoden5_savestate.cpp
 bool &suikodenShowFps();                    // below (F3 and the menu)
 bool &suikodenPauseInBackground();          // runtime/suikoden5_resume.cpp
+void suikodenMenuButtonsSet(bool on);       // runtime/suikoden5_overrides.cpp
 void suikodenAutoAdvanceSet(int mode);      // runtime/suikoden5_text.cpp: 0 off, 1 normal, 2 fast
 void suikodenSpeechSet(int mode);            // runtime/suikoden5_speech.cpp
 void suikodenSpeechSetRate(const char *value);
@@ -144,6 +145,7 @@ namespace
         Preset,     // writes other settings (Graphics preset); its value follows them (DEVLOG "Graphics preset")
         PauseBackground,
         AutoAdvance,
+        MenuButtons,
     };
 
     struct Item
@@ -330,6 +332,9 @@ namespace
             break;
         case Live::AutoAdvance:
             suikodenAutoAdvanceSet(item.current);
+            break;
+        case Live::MenuButtons:
+            suikodenMenuButtonsSet(item.current == 1);
             break;
         case Live::Interpolation:
             if (suikodenFramegenGeometry())

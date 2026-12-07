@@ -32,6 +32,14 @@
     "readme": "auto-advance text",
     "launcher": {"id": "auto_advance", "help": "Dialogue goes on by itself after the voice, or after time to read the text."}
   }},
+  {"name": "SUIKODEN_MENU_BUTTONS", "tier": "player", "about": "The field menu opens with Triangle and closes with Circle instead of Square and Triangle (runtime/suikoden5_overrides.cpp, DEVLOG \"Menu buttons\").", "setting": {
+    "group": "Gameplay",
+    "label": "Menu buttons",
+    "choices": [["Original", ""], ["Triangle opens, Circle closes", "triangle"]],
+    "live": "MenuButtons",
+    "readme": "menu buttons",
+    "launcher": {"id": "menu_buttons", "help": "Opens the field menu with Triangle and closes it with Circle."}
+  }},
   {"name": "SUIKODEN_PAUSE_IN_BACKGROUND", "tier": "player", "about": "The game (sound included) pauses while its window is in the background, once it has had the focus; tools/probe.sh sets 0 (DEVLOG \"Pause in background\").", "setting": {
     "group": "Gameplay",
     "label": "Pause in background",

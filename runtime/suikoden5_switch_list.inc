@@ -119,6 +119,7 @@ inline constexpr Switch LOAD_STATE{"SUIKODEN_LOAD_STATE", Tier::Debug};
 inline constexpr Switch LUMA_EEDUMP{"SUIKODEN_LUMA_EEDUMP", Tier::Debug};
 inline constexpr Switch LUMA_LOG{"SUIKODEN_LUMA_LOG", Tier::Debug};
 inline constexpr Switch MC_LOG{"SUIKODEN_MC_LOG", Tier::Debug};
+inline constexpr Switch MENU_BUTTONS{"SUIKODEN_MENU_BUTTONS", Tier::Player};
 inline constexpr Switch MOVIE_LINEAR{"SUIKODEN_MOVIE_LINEAR", Tier::Debug};
 inline constexpr Switch MOVIE_SWAP{"SUIKODEN_MOVIE_SWAP", Tier::Debug};
 inline constexpr Switch MOVIE_VOLUME_FIX{"SUIKODEN_MOVIE_VOLUME_FIX", Tier::Debug};

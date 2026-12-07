@@ -113,6 +113,17 @@
       "defaults": {"SUIKODEN_AUTO_ADVANCE": ""}
     },
     {
+      "id": "menu_buttons",
+      "label": "Menu buttons",
+      "group": "Gameplay",
+      "help": "Opens the field menu with Triangle and closes it with Circle.",
+      "choices": [
+        {"label": "Original", "set": {"SUIKODEN_MENU_BUTTONS": ""}},
+        {"label": "Triangle opens, Circle closes", "set": {"SUIKODEN_MENU_BUTTONS": "triangle"}}
+      ],
+      "defaults": {"SUIKODEN_MENU_BUTTONS": ""}
+    },
+    {
       "id": "pause_background",
       "label": "Pause in background",
       "group": "Gameplay",

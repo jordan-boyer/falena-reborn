@@ -34,7 +34,7 @@ TIERS = {
 }
 LIVE = {"Restart", "WindowMode", "WindowSize", "Upscale", "ShowFps", "Interpolation",
         "BattleSpeed", "Prompts", "Colours", "ColourBlind", "AutoSave", "Speech", "SpeechRate", "GameVolume", "Preset",
-        "PauseBackground", "AutoAdvance"}
+        "PauseBackground", "AutoAdvance", "MenuButtons"}
 # A "Preset" setting (Graphics preset) writes other player settings instead of its own line: "presets"
 # maps each choice value to {switch: value}; the one choice without an entry is "Custom", shown when
 # the members match no preset (runtime/suikoden5_menu.cpp).
